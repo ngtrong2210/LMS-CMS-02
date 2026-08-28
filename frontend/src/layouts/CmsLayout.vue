@@ -15,7 +15,7 @@
             :to="item.to"
             :title="sidebarCollapsed ? item.text : undefined"
             :aria-label="sidebarCollapsed ? item.text : undefined"
-            ><i :class="['bi', item.icon]"></i><span>{{ item.text }}</span></RouterLink
+            ><SolarMenuIcon :name="item.icon" /><span class="side-link-label">{{ item.text }}</span></RouterLink
           >
         </template>
       </nav>
@@ -100,7 +100,7 @@
             class="side-link"
             :to="item.to"
             @click="closeMobileMenu"
-            ><i :class="['bi', item.icon]"></i>{{ item.text }}</RouterLink
+            ><SolarMenuIcon :name="item.icon" /><span class="side-link-label">{{ item.text }}</span></RouterLink
           ></template
         >
       </div>
@@ -112,6 +112,7 @@ import { Offcanvas } from 'bootstrap'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import NotificationCenter from '../components/feedback/NotificationCenter.vue'
+import SolarMenuIcon from '../components/navigation/SolarMenuIcon.vue'
 import { useAuthStore } from '../stores/authStore'
 const route = useRoute(),
   router = useRouter(),
@@ -145,30 +146,30 @@ const avatarUrl = computed(
 )
 const roleName = computed(() => ({ ADMIN: 'Quản trị viên', TEACHER: 'Giảng viên' })[auth.user?.role] || auth.user?.role)
 const menu = computed(() => [
-  { label: 'Tổng quan', items: [{ to: '/cms/dashboard', text: 'Bảng điều khiển', icon: 'bi-grid' }] },
+  { label: 'Tổng quan', items: [{ to: '/cms/dashboard', text: 'Bảng điều khiển', icon: 'dashboard' }] },
   {
     label: 'Tổ chức đào tạo',
     items: [
-      { to: '/cms/academic', text: 'Cơ cấu đào tạo', icon: 'bi-diagram-3' },
-      { to: '/cms/courses', text: 'Soạn môn học lớp', icon: 'bi-journal-bookmark' }
+      { to: '/cms/academic', text: 'Cơ cấu đào tạo', icon: 'academic' },
+      { to: '/cms/courses', text: 'Soạn môn học lớp', icon: 'courses' }
     ]
   },
   {
     label: 'Học liệu',
     items: [
-      { to: '/cms/videos', text: 'Thư viện video', icon: 'bi-collection-play' },
-      { to: '/cms/questions', text: 'Ngân hàng câu hỏi', icon: 'bi-patch-question' }
+      { to: '/cms/videos', text: 'Thư viện video', icon: 'videos' },
+      { to: '/cms/questions', text: 'Ngân hàng câu hỏi', icon: 'questions' }
     ]
   },
   {
     label: 'Học viên',
-    items: [{ to: '/cms/students', text: 'Danh sách học viên', icon: 'bi-people' }]
+    items: [{ to: '/cms/students', text: 'Danh sách học viên', icon: 'students' }]
   },
   {
     label: 'Giảng dạy',
     items: [
-      { to: '/cms/assignments', text: 'Chấm và trả bài', icon: 'bi-clipboard-check' },
-      { to: '/cms/reports', text: 'Tiến độ và báo cáo', icon: 'bi-bar-chart' }
+      { to: '/cms/assignments', text: 'Chấm và trả bài', icon: 'assignments' },
+      { to: '/cms/reports', text: 'Tiến độ và báo cáo', icon: 'reports' }
     ]
   },
   ...(auth.isAdmin
@@ -176,9 +177,9 @@ const menu = computed(() => [
         {
           label: 'Hệ thống',
           items: [
-            { to: '/cms/users', text: 'Người dùng', icon: 'bi-person-gear' },
-            { to: '/cms/roles', text: 'Phân quyền', icon: 'bi-shield-check' },
-            { to: '/cms/settings', text: 'Cài đặt', icon: 'bi-gear' }
+            { to: '/cms/users', text: 'Người dùng', icon: 'users' },
+            { to: '/cms/roles', text: 'Phân quyền', icon: 'roles' },
+            { to: '/cms/settings', text: 'Cài đặt', icon: 'settings' }
           ]
         }
       ]

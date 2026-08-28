@@ -87,9 +87,7 @@
                   ></span>
                   <div>
                     <strong>{{ item.title }}</strong>
-                    <span class="video-source-badge local">
-                      <i class="bi bi-file-play"></i> Tải lên
-                    </span>
+                    <span class="video-source-badge local"> <i class="bi bi-file-play"></i> Tải lên </span>
                     <small>{{ item.originalFileName || item.videoUrl || 'Chưa có nguồn video' }}</small>
                   </div>
                 </div>

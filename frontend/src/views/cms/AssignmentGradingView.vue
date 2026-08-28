@@ -30,8 +30,8 @@
             />
           </div>
           <button type="submit" class="btn btn-action-view"><i class="bi bi-search"></i> Tìm kiếm</button>
-        </div
-      ></label>
+        </div></label
+      >
       <label
         ><span>Môn học lớp</span
         ><select v-model="filters.classSubjectId" class="form-select">
@@ -234,13 +234,10 @@ useListViewState('cms-assignment-grading', {
 
 const totalPages = computed(() => Math.max(1, Math.ceil(paging.totalItems / paging.pageSize)))
 
-watch(
-  [() => filters.classSubjectId, () => filters.status, () => paging.pageSize],
-  () => {
-    paging.page = 1
-    void loadSubmissions()
-  },
-)
+watch([() => filters.classSubjectId, () => filters.status, () => paging.pageSize], () => {
+  paging.page = 1
+  void loadSubmissions()
+})
 onMounted(async () => {
   await loadClassSubjects()
   await loadSubmissions()
