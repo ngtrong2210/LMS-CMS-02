@@ -1,4 +1,4 @@
-# LearnHub LMS/CMS
+# THIÊN HÀ SỐ
 
 Hệ thống học tập và quản trị đào tạo gồm Vue 3 + Bootstrap 5, ASP.NET Core .NET 8, Dapper, Stored Procedure và SQL Server.
 
